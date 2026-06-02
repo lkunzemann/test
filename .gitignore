@@ -6,6 +6,7 @@ npm-debug.log
 *.env
 *.dev
 .DS_Store
+data/trainer-store.json
 
 # Docker
 Dockerfile

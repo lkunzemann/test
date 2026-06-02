@@ -10,15 +10,20 @@ var bodyParser = require('body-parser');
 var express = require('express');
 var app = express();
 var xhub = require('express-x-hub');
+var TrainerStore = require('../src/services/trainer-store');
+var trainerRoutes = require('../src/routes/trainer');
+var webhookTrainer = require('../src/services/webhook-trainer');
 
 app.set('port', (process.env.PORT || 5000));
-app.listen(app.get('port'));
 
 app.use(xhub({ algorithm: 'sha1', secret: process.env.APP_SECRET }));
 app.use(bodyParser.json());
 
 var token = process.env.TOKEN || 'token';
 var received_updates = [];
+var trainerStore = new TrainerStore();
+
+app.use('/api/trainer', trainerRoutes({ store: trainerStore }));
 
 app.get('/', function(req, res) {
   console.log(req);
@@ -46,7 +51,14 @@ app.post('/facebook', function(req, res) {
   }
 
   console.log('request header X-Hub-Signature validated');
-  // Process the Facebook updates here
+  var trainer_responses = webhookTrainer.processFacebookUpdate(req.body, trainerStore);
+
+  if (trainer_responses.length) {
+    received_updates.unshift({
+      private_trainer_agent: trainer_responses
+    });
+  }
+
   received_updates.unshift(req.body);
   res.sendStatus(200);
 });
@@ -59,4 +71,6 @@ app.post('/instagram', function(req, res) {
   res.sendStatus(200);
 });
 
-app.listen();
+app.listen(app.get('port'), function() {
+  console.log('Graph API Webhooks sample is running on port', app.get('port'));
+});

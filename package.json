@@ -4,7 +4,8 @@
   "description": "Graph API Webhooks Sample",
   "main": "index.js",
   "scripts": {
-    "start": "node heroku/index.js"
+    "start": "node heroku/index.js",
+    "test": "node tests/private-trainer-agent.test.js"
   },
   "dependencies": {
     "body-parser": "~1.15.0",
