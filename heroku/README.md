@@ -18,3 +18,15 @@ This is a sample client for Facebook's [Webhooks](https://developers.facebook.co
     [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/fbsamples/graph-api-webhooks-samples)
 
 1. Set up your client's [subscription](https://www.instagram.com/developer/subscriptions/) using your `https://<your-subdomain>.herokuapp.com/instagram` as the callback URL. It is recommended that you set a `TOKEN` [config var](https://devcenter.heroku.com/articles/config-vars) as part of the set up of your Heroku app to secure requests. If you choose not to set a config var, then you will need to set a verify token of 'token' when configuring the callback URL.
+
+## Private trainer agent API
+
+The Heroku app also exposes a small private trainer agent:
+
+```sh
+curl -X POST https://<your-subdomain>.herokuapp.com/api/trainer/chat \
+  -H "Content-Type: application/json" \
+  -d '{"userId":"u1","message":"Ich möchte in 8 Wochen 5 km laufen"}'
+```
+
+Use `GET /api/trainer/users/:userId` to inspect the stored goals and workouts for one user.
